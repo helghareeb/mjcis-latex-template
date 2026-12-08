@@ -1,0 +1,44 @@
+name: Compile problem · مشكلة في الترجمة
+description: The template does not compile, or the PDF looks wrong · القالب لا يُترجَم أو يظهر الـPDF بشكل خاطئ
+labels: [compile-problem]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the **Troubleshooting** table in the README first.
+        يُرجى مراجعة جدول **حل المشكلات** في ملف README أولًا.
+        You may write in English or Arabic · يمكنك الكتابة بالعربية أو الإنجليزية.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you compile? · أين تترجم البحث؟
+      options:
+        - Overleaf
+        - TeX Live / MacTeX
+        - MiKTeX
+        - Other · أخرى
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TeX distribution version · إصدار التوزيعة
+      description: For example "TeX Live 2025" or the MiKTeX version · مثل "TeX Live 2025" أو إصدار MiKTeX
+  - type: input
+    id: editor
+    attributes:
+      label: Editor · المحرّر
+      description: For example TeXstudio, VS Code, TeXworks · مثل TeXstudio أو VS Code أو TeXworks
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · ماذا حدث؟
+      description: The first error message, and what you expected · أول رسالة خطأ، وما كنت تتوقعه
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file · ملف السجل
+      description: Attach main.log, or paste the lines around the first error (do not paste your unpublished article) · أرفق main.log أو الصق الأسطر حول أول خطأ (لا تلصق نص بحثك غير المنشور)
+      render: text

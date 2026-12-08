@@ -33,3 +33,28 @@ jobs:
         with:
           name: MJCIS-LaTeX-template-sample
           path: main.pdf
+
+  # Pushing a tag such as v2.1.1 publishes a release with the zip and the sample PDF.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: MJCIS-LaTeX-template-sample
+          path: build
+      - name: Package the template and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv build/main.pdf MJCIS-LaTeX-template-sample.pdf
+          zip -r -X MJCIS-LaTeX-template.zip main.tex references.bib mjcis.cls mjcis-logo.png \
+            README.md README.ar.md CHANGELOG.md LICENSE figures
+          unzip -l MJCIS-LaTeX-template.zip
+          gh release create "$GITHUB_REF_NAME" MJCIS-LaTeX-template.zip MJCIS-LaTeX-template-sample.pdf \
+            --title "MJCIS LaTeX template $GITHUB_REF_NAME (2027, volume 22)" \
+            --notes-file .github/release-notes.md

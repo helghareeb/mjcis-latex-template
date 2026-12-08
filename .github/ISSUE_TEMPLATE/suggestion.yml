@@ -1,0 +1,11 @@
+name: Question or suggestion · سؤال أو اقتراح
+description: A question about using the template, or an idea to improve it · سؤال عن استعمال القالب أو فكرة لتحسينه
+labels: [question]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or suggestion · سؤالك أو اقتراحك
+      description: English or Arabic · بالعربية أو الإنجليزية
+    validations:
+      required: true
