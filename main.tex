@@ -1,0 +1,212 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+% !BIB TS-program = biber
+%% ===================================================================
+%% MJCIS LaTeX template v2.1 -- sample article and guide for authors.
+%% Mansoura Journal for Computer and Information Sciences.
+%% Compile with pdfLaTeX and Biber (Overleaf does this automatically):
+%%   pdflatex main  ->  biber main  ->  pdflatex main  ->  pdflatex main
+%%   or simply:  latexmk -pdf main
+%% See README.md for help with compiling on your own computer.
+%% ===================================================================
+\documentclass[
+  manuscript=article,  % article | review | short | editorial
+  layout=preprint,     % preprint: for submission (line numbers, no dates)
+                       % publish: journal use (set by the Editorial Office)
+  year=2027,
+  volume=22
+]{mjcis}
+
+%% ---- Editorial Office use only: leave these empty ----
+%% (The Editorial Office also sets IssueNumber= above.)
+\doi{}
+\StartPage{1}
+\received{}
+\revised{}
+\accepted{}
+\published{}
+
+%% ---- authors: everything below is yours ----
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\addbibresource{references.bib}
+
+% at most 15 words
+\title{Preparing a manuscript for the Mansoura Journal for Computer and Information Sciences with the LaTeX template}
+\shorttitle{Preparing a manuscript with the MJCIS LaTeX template}
+
+% one \author per author, in order, each with that author's ORCID iD in [ ]
+% (free at https://orcid.org). The iD below is ORCID's own example: replace it.
+% \affiliation after each author; repeat it, word for word, for shared affiliations.
+% \email marks the corresponding author (one or more).
+\author[0000-0002-1825-0097]{First A. Author}
+\affiliation{Department of Information Systems, Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt}
+\email{first.author@example.edu.eg}
+
+\author[0000-0002-1825-0097]{Second B. Author}
+\affiliation{Department of Computer Science, Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt}
+
+\author[0000-0002-1825-0097]{Third C. Author}
+\affiliation{Department of Information Systems, Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt}
+\alsoaffiliation{Department of Computer Science, Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt}
+
+% three to six keywords, separated by semicolons
+\keywords{LaTeX template; manuscript preparation; open access; research reproducibility; scholarly publishing}
+
+\begin{document}
+
+\begin{abstract}
+This article is both the sample manuscript and the guide for authors of the Mansoura Journal for Computer and Information Sciences (MJCIS). It shows every element a research article needs, set exactly as it will appear in the journal: the title block, authors with affiliations and ORCID identifiers, the abstract and keywords, numbered sections, equations, figures, tables, algorithms, the declarations required at submission, and references in the journal style. Authors write the manuscript in this file and submit it in the \texttt{preprint} layout, which adds line numbers for the reviewers; after acceptance the Editorial Office switches the layout to \texttt{publish} and fills in the volume, pages, dates and DOI. The abstract is one paragraph of at most 250 words, without references, and states the problem, the method, the main results with numbers, and the conclusion.
+\end{abstract}
+
+\section{Introduction}
+
+The Mansoura Journal for Computer and Information Sciences publishes original research, reviews and short communications in computer science, information systems and their applications. Every article is open access under the CC~BY~4.0 licence and receives a DOI. This template gives all authors the same starting point, so that reviewers read a clean manuscript and the Editorial Office can typeset an accepted article without retyping it.
+
+Write in clear, concise English. Define each abbreviation at first use, in the abstract and again in the body. State the research question in the introduction, review the closest previous work, and say in one paragraph what this article adds. Most articles follow the structure Introduction, Related work, Method, Results, Discussion and Conclusion; another structure is fine when the work needs it.
+
+\section{Using the template}
+
+\subsection{Files and compilation}
+
+The template has these files: \texttt{mjcis.cls} (the class; do not edit it), \texttt{main.tex} (your article), \texttt{references.bib} (your references), \texttt{mjcis-logo.png} (the journal logo), the folder \texttt{figures} (your figure files) and \texttt{README.md} (help with compiling). On Overleaf the template compiles as it is. On your own computer, compile with \texttt{pdflatex}, then \texttt{biber}, then \texttt{pdflatex} twice, or run \texttt{latexmk -pdf main}; set your editor's bibliography tool to Biber, not BibTeX. The class loads the packages most articles need, among them \texttt{amsmath}, \texttt{graphicx}, \texttt{booktabs}, \texttt{subcaption}, \texttt{hyperref} and \texttt{biblatex}; load any other package you need in the preamble of \texttt{main.tex}.
+
+\subsection{Title, authors and keywords}
+
+Give each author with \verb|\author|, followed by that author's \verb|\affiliation|. An author with two affiliations adds \verb|\alsoaffiliation|. Repeat an affiliation word for word when authors share it; the class numbers each distinct affiliation once. Give the ORCID iD of every author as an optional argument, as in \verb|\author[0000-0002-1825-0097]{Name}|; an author without an iD can register for one free at \href{https://orcid.org}{orcid.org}. The iD in this sample is ORCID's own example; replace it with yours, and mark each corresponding author with \verb|\email|. Keywords are separated by semicolons.
+
+\subsection{Mathematics}
+
+Number every displayed equation that you refer to, and refer to it as Eq.~\eqref{eq:entropy}. Define every symbol where it first appears. For a classifier that assigns probability $p_k$ to class $k$ of $K$ classes, the predictive entropy is
+\begin{equation}
+  H(p) = -\sum_{k=1}^{K} p_k \log p_k, \qquad 0 \le H(p) \le \log K ,
+  \label{eq:entropy}
+\end{equation}
+and the expected calibration error over $M$ confidence bins $B_m$ of $n$ test samples is
+\begin{equation}
+  \mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,\bigl|\operatorname{acc}(B_m) - \operatorname{conf}(B_m)\bigr| .
+  \label{eq:ece}
+\end{equation}
+Use \verb|\mathrm| for words and operators in equations, and the \texttt{siunitx} package for numbers with units, such as \SI{2.4}{\giga\hertz} or \SI{16}{\giga\byte}.
+
+\subsection{Figures}
+
+Place each figure near its first mention and cite it in the text, as in Fig.~\ref{fig:workflow}. Prefer vector graphics (PDF); raster images need at least 300~dpi. Figures drawn with TikZ or PGFPlots are welcome: load the package in the preamble, or, better for compile time, draw them in a separate file and include the PDF. Make text in figures no smaller than the caption text, and do not rely on colour alone to distinguish lines or bars. Write a caption that a reader can understand without the text.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{figures/workflow.pdf}
+  \caption{The path of a manuscript from submission to publication. The diagram was drawn with TikZ and saved as a PDF file; a vector figure scales without loss.}
+  \label{fig:workflow}
+\end{figure}
+
+Figure~\ref{fig:plot} shows a data plot saved as a PDF file in the folder \texttt{figures} and placed with \verb|\includegraphics| at the width \verb|\columnwidth|; use \verb|figure*| and \verb|\textwidth| for a figure that spans both columns. The curves are illustrative; in a real article, plot your own data and report how many runs or samples each point summarises.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/accuracy-plot.pdf}
+  \caption{Accuracy as a function of the training-set size for two methods (illustrative curves). Markers and line styles, not colour alone, separate the two series.}
+  \label{fig:plot}
+\end{figure}
+
+\subsection{Tables}
+
+Use the \texttt{booktabs} rules (\verb|\toprule|, \verb|\midrule|, \verb|\bottomrule|) and no vertical lines. Put the caption above the table, give units in the column heads, and align numbers on the decimal point. Table~\ref{tab:elements} lists the elements of a manuscript and where each is set; Table~\ref{tab:results} shows a results table that spans the full page width.
+
+\begin{table}[t]
+  \centering
+  \caption{Elements of a manuscript and the commands that set them.}
+  \label{tab:elements}
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Element & Command or environment \\
+    \midrule
+    Title & \verb|\title|, \verb|\shorttitle| \\
+    Author, ORCID iD & \verb|\author[iD]{Name}| \\
+    Affiliation & \verb|\affiliation|, \verb|\alsoaffiliation| \\
+    Corresponding author & \verb|\email| \\
+    Keywords & \verb|\keywords{a; b; c}| \\
+    Abstract & \verb|abstract| environment \\
+    Declarations & \verb|backmatter|, \verb|\declaration| \\
+    References & \verb|\cite|, \verb|\printbibliography| \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table*}[t]
+  \centering
+  \caption{A full-width results table (illustrative values). Report the mean and standard deviation over the stated number of runs, and the test used for any claim of a significant difference.}
+  \label{tab:results}
+  \footnotesize
+  \begin{tabular}{@{}l S[table-format=2.2(2)] S[table-format=2.2(2)] S[table-format=2.2(2)] S[table-format=1.3] S[table-format=3.1]@{}}
+    \toprule
+    Method & {Accuracy (\%)} & {Macro-F1 (\%)} & {Recall (\%)} & {ECE} & {Time (s)} \\
+    \midrule
+    Logistic regression & 88.41(35) & 85.12(41) & 84.90(52) & 0.041 & 3.2 \\
+    Random forest       & 93.07(22) & 91.36(30) & 90.88(37) & 0.028 & 41.7 \\
+    Gradient boosting   & 94.62(18) & 93.05(26) & 92.71(31) & 0.019 & 58.4 \\
+    Proposed method     & 95.38(15) & 94.20(21) & 93.96(24) & 0.014 & 62.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Algorithms}
+
+Present an algorithm as numbered pseudocode, as in Algorithm~\ref{alg:split}, and state its inputs, outputs and complexity in the text.
+
+\begin{algorithm}[t]
+  \caption{Group-aware split of a data set into training and test parts}
+  \label{alg:split}
+  \begin{algorithmic}[1]
+    \Require records $D$, group key $g$, test fraction $\tau$, seed $s$
+    \Ensure disjoint sets $D_{\mathrm{train}}$ and $D_{\mathrm{test}}$
+    \State $G \gets$ distinct values of $g$ in $D$
+    \State shuffle $G$ with seed $s$
+    \State $G_{\mathrm{test}} \gets$ first $\lceil \tau |G| \rceil$ groups of $G$
+    \ForAll{$r \in D$}
+      \If{$g(r) \in G_{\mathrm{test}}$} \State add $r$ to $D_{\mathrm{test}}$
+      \Else \State add $r$ to $D_{\mathrm{train}}$
+      \EndIf
+    \EndFor
+    \State \Return $D_{\mathrm{train}}, D_{\mathrm{test}}$
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{References}
+
+Cite with \verb|\cite|; the journal uses numbered references in order of first citation~\cite{lamport1994latex,mittelbach2023companion}. Give a DOI for every reference that has one, and cite the published version of a work rather than its preprint. Report data and code with a persistent identifier, following the FAIR principles~\cite{wilkinson2016fair}, and state each author's contribution with the CRediT taxonomy~\cite{allen2019credit}. Crossref~\cite{hendricks2020crossref} links the DOIs in the reference list, so a complete and correct list makes your work easier to find and to cite. The journal follows the COPE Core Practices~\cite{cope2017core}.
+
+\section{Submission and review}
+
+The journal accepts manuscripts prepared with this LaTeX template only; Word files are not accepted. Submit the manuscript through the journal system at \href{https://mjcis.journals.ekb.eg}{mjcis.journals.ekb.eg}, as a PDF compiled in the \texttt{preprint} layout together with the source files. Each manuscript passes a technical check, a similarity check and a check for undisclosed use of generative AI before it goes to at least two reviewers. Reviewers are asked to judge whether the claims follow from the evidence; a clear statement of what was measured, on which data, and how often, shortens the review.
+
+\section{Conclusion}
+
+A manuscript prepared with this template reaches reviewers in a consistent form and moves to publication without retyping. Write the article in \texttt{main.tex}, keep the class file unchanged, and include the declarations below.
+
+\begin{backmatter}
+\declaration{CRediT authorship contribution statement}
+First A. Author: Conceptualisation, Methodology, Software, Writing -- original draft. Second B. Author: Validation, Formal analysis, Writing -- review and editing. Third C. Author: Supervision, Writing -- review and editing.
+
+\declaration{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this article.
+
+\declaration{Data availability}
+The data and code that support the findings of this study are openly available at a persistent repository; give the DOI here.
+
+\declaration{Funding}
+This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+\declaration{Declaration of generative AI use}
+State which tools were used, for which tasks, and that the authors reviewed and take responsibility for all content; or state that no such tools were used.
+
+\declaration{Acknowledgements}
+Acknowledge people and institutions that helped with the work but do not meet the criteria for authorship.
+\end{backmatter}
+
+\printbibliography
+
+\end{document}

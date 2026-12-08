@@ -1,0 +1,35 @@
+name: Compile template
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean build with pdfLaTeX + Biber (latexmk)
+        shell: bash
+        run: |
+          start=$(date +%s%N)
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main
+          ms=$(( ($(date +%s%N) - start) / 1000000 ))
+          echo "Clean build (all passes + Biber): ${ms} ms" | tee -a "$GITHUB_STEP_SUMMARY"
+          pdflatex -version | head -1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: One more pdfLaTeX pass (time of an edit-and-recompile)
+        shell: bash
+        run: |
+          start=$(date +%s%N)
+          pdflatex -interaction=nonstopmode main > /dev/null
+          echo "Single pdfLaTeX pass: $(( ($(date +%s%N) - start) / 1000000 )) ms" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Fail on errors, undefined references or class warnings
+        shell: bash
+        run: |
+          if grep -nE '^!|undefined references|Citation .* undefined|Class mjcis Warning' main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MJCIS-LaTeX-template-sample
+          path: main.pdf
